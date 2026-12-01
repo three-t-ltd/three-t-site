@@ -888,6 +888,7 @@ if (mindCanvas) {
     N("juyo", "緊急でないが重要", "l", "no3", "#problems"),
     N("tsunagu", "つなぐ力", "l", "no3", null),
     N("sukima", "経営者のスキマ", "l", "no3", null),
+    N("hitori", "経営者を一人にしない", "l", "no3", null),
     // サービス
     N("dx", "DX推進", "l", "svc", "/services.html"),
     N("eigyo", "営業支援", "l", "svc", "/services.html"),
@@ -902,6 +903,9 @@ if (mindCanvas) {
     N("otona", "かっこいい大人", "l", "mind", null),
     N("ugoku", "動きまくる", "l", "mind", null),
     N("datsu", "脱力", "l", "mind", null),
+    N("erabu", "選択できる社会", "l", "mind", null),
+    N("utagau", "当たり前を疑う", "l", "mind", null),
+    N("wake", "幸せを分かち合う", "l", "mind", null),
     // 複業CEO
     N("c10", "12社を伴走", "l", "ceo", "#results"),
     N("izon", "一社に依存しない", "l", "ceo", null),
@@ -911,6 +915,7 @@ if (mindCanvas) {
     N("gs", "Gensparkアンバサダー", "l", "ai", null),
     N("sem", "セミナー150回+", "l", "ai", null),
     N("chiisa", "小さな効率化", "l", "ai", null),
+    N("tsukawanai", "どこでAIを使わないか", "l", "ai", null),
     // 発信
     N("note", "note 毎朝更新", "l", "out", "/#blog"),
     N("book2", "書籍", "l", "out", "#book"),
@@ -928,7 +933,8 @@ if (mindCanvas) {
   });
   // クロスリンク（頭の中はつながっている）
   [["book2", "no3", 150], ["ai", "svc", 170], ["ceo", "bg", 160], ["mind", "no3", 160], ["tri", "dot3", 130], ["sem", "svc", 170],
-   ["chiisa", "shikumi", 150], ["tsunagu", "tri", 130], ["sukima", "juyo", 130]]
+   ["chiisa", "shikumi", 150], ["tsunagu", "tri", 130], ["sukima", "juyo", 130],
+   ["erabu", "izon", 150], ["utagau", "tsukawanai", 150], ["hitori", "sukima", 130], ["wake", "ttt", 130]]
     .forEach((l) => LINKS.push(l));
 
   const nodeById = {};
