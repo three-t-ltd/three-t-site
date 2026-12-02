@@ -2,7 +2,7 @@ name: Update note blog feed
 
 on:
   schedule:
-    - cron: "0 */3 * * *"   # 3時間ごと
+    - cron: "17 * * * *"    # 毎時17分（0分ちょうどはGitHub側で飛ばされやすいので半端な分に。変化が無ければコミットしない）
   workflow_dispatch:          # 手動実行も可能
 
 permissions:
