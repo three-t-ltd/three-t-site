@@ -138,6 +138,11 @@ footer{padding-block:24px 40px;text-align:center;font-size:13px;color:var(--mute
 .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:12px}
 .flinks a{color:var(--muted);font-weight:700}
 footer p{margin:0}
+.yoyaku{padding-top:24px;scroll-margin-top:8px}
+.yoyaku .note a{color:var(--ink)}
+.cal{width:100%;border:4px solid var(--ink);border-radius:10px;box-shadow:7px 8px 0 var(--ink);background:#fff;overflow:hidden}
+.cal iframe{display:block;width:100%;height:700px;border:0}
+@media (max-width:700px){ .cal iframe{height:1080px} }
 </style>
 
 </head>
@@ -161,7 +166,7 @@ footer p{margin:0}
 
 <section class="center" style="padding-block:40px 48px">
   <h1>漠然とした<wbr><span class="nw">「ヤバい」を、</span><wbr><span class="ul">60分で<wbr>明確な課題に。</span></h1>
-  <a class="btn" href="/contact.html?topic=sakusen">作戦会議を申し込む →</a>
+  <a class="btn" href="#yoyaku">作戦会議を申し込む →</a>
   <span class="note">初回無料 ・ 60分 ・ 準備いらず</span>
 </section>
 
@@ -218,8 +223,16 @@ footer p{margin:0}
 
 <section class="center">
   <h2>社長一人で、<wbr><span class="ul">悩まない。</span></h2>
-  <a class="btn" href="/contact.html?topic=sakusen">作戦会議を申し込む →</a>
+  <a class="btn" href="#yoyaku">作戦会議を申し込む →</a>
   <span class="note">初回無料 ・ 60分 ・ オンライン対応</span>
+</section>
+
+<section class="center yoyaku" id="yoyaku">
+  <h2>日時を選ぶ</h2>
+  <p class="sub">空いている時間を押して、<br><span class="nw">お名前とメールアドレス</span>を入れるだけです。</p>
+  <p class="note">カレンダーが出ないときは、<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3RdMKwSApMiUPWzHzmudisgned8v6pqOfcYSAcCbqfprqExaM2Wzu-oWPk0AhPZtSRV5MJhPVU?gv=true" target="_blank" rel="noopener">予約ページを別の画面で開く</a></p>
+  <div class="cal"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3RdMKwSApMiUPWzHzmudisgned8v6pqOfcYSAcCbqfprqExaM2Wzu-oWPk0AhPZtSRV5MJhPVU?gv=true" title="社長の作戦会議の予約カレンダー"></iframe></div>
+  <p class="note">合う時間がないときは、<a href="/contact.html?topic=sakusen">お問い合わせフォームへ</a></p>
 </section>
 
 </main>
@@ -234,14 +247,15 @@ footer p{margin:0}
   function label(){ s.textContent=v.muted?'音を出す':'音を消す'; hint.hidden=!v.muted; }
   function unlock(e){
     document.removeEventListener('pointerdown',unlock,true); document.removeEventListener('keydown',unlock,true);
-    if(e&&e.target&&e.target.closest&&e.target.closest('.reel-ui'))return;
+    if(e&&e.target&&e.target.closest&&e.target.closest('.reel-ui,.btn,.yoyaku'))return;
     if(v.muted){ v.muted=false; v.currentTime=0; go(); label(); }
   }
   /* 既定は音あり。ブラウザが音つきの自動再生を止めたら、無音で流し、最初のタップで音を出す */
   v.muted=false;
-  var first=v.play();
+  var first=location.hash==='#yoyaku'?null:v.play();
   if(first&&first.catch){ first.then(label).catch(function(){ v.muted=true; go(); label();
     document.addEventListener('pointerdown',unlock,true); document.addEventListener('keydown',unlock,true); }); }
+  document.querySelectorAll('.btn').forEach(function(b){ b.addEventListener('click',function(){ v.pause(); }); });
   s.addEventListener('click',function(){ v.muted=!v.muted; label(); if(!v.muted){v.currentTime=0;go();} });
   a.addEventListener('click',function(){ v.currentTime=0; go(); });
   var split=document.getElementById('split'),gap=document.getElementById('gap'),reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
