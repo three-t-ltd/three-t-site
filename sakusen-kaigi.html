@@ -230,7 +230,7 @@ footer p{margin:0}
 <section class="center yoyaku" id="yoyaku">
   <h2>日時を選ぶ</h2>
   <p class="sub">空いている時間を押して、<br><span class="nw">お名前とメールアドレス</span>を入れるだけです。</p>
-  <p class="note">カレンダーが出ないときは、<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3RdMKwSApMiUPWzHzmudisgned8v6pqOfcYSAcCbqfprqExaM2Wzu-oWPk0AhPZtSRV5MJhPVU?gv=true" target="_blank" rel="noopener">予約ページを別の画面で開く</a></p>
+  <p class="note">カレンダーが出ないときは、<a class="nw" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3RdMKwSApMiUPWzHzmudisgned8v6pqOfcYSAcCbqfprqExaM2Wzu-oWPk0AhPZtSRV5MJhPVU?gv=true" target="_blank" rel="noopener">別の画面で開く</a></p>
   <div class="cal"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3RdMKwSApMiUPWzHzmudisgned8v6pqOfcYSAcCbqfprqExaM2Wzu-oWPk0AhPZtSRV5MJhPVU?gv=true" title="社長の作戦会議の予約カレンダー"></iframe></div>
   <p class="note">合う時間がないときは、<a href="/contact.html?topic=sakusen">お問い合わせフォームへ</a></p>
 </section>
@@ -255,8 +255,8 @@ footer p{margin:0}
   var first=location.hash==='#yoyaku'?null:v.play();
   if(first&&first.catch){ first.then(label).catch(function(){ v.muted=true; go(); label();
     document.addEventListener('pointerdown',unlock,true); document.addEventListener('keydown',unlock,true); }); }
-  document.querySelectorAll('.btn').forEach(function(b){ b.addEventListener('click',function(){ v.pause(); }); });
-  s.addEventListener('click',function(){ v.muted=!v.muted; label(); if(!v.muted){v.currentTime=0;go();} });
+  document.querySelectorAll('.btn').forEach(function(b){ b.addEventListener('click',function(){ v.pause(); s.textContent='音を出す'; }); });
+  s.addEventListener('click',function(){ v.muted=(v.paused&&!v.ended)?false:!v.muted; label(); if(!v.muted){v.currentTime=0;go();} });
   a.addEventListener('click',function(){ v.currentTime=0; go(); });
   var split=document.getElementById('split'),gap=document.getElementById('gap'),reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window && !reduce){
