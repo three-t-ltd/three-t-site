@@ -55,3 +55,10 @@
   openFor(location.hash);
   window.addEventListener('hashchange', function () { openFor(location.hash); });
 })();
+
+// 「社長の作戦会議」へのボタン・リンクが、どのページのどの文言から押されたかをGA4に記録する（2026-12-16）
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="sakusen-kaigi"]');
+  if (!a || typeof gtag !== 'function') return;
+  gtag('event', 'sakusen_cta_click', { link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), from_page: location.pathname });
+});

@@ -843,6 +843,7 @@ if (form) {
     try {
       const data = new FormData(form);
       data.set("topics", [...form.querySelectorAll('input[name="topic"]:checked')].map((b) => b.value).join(", "));
+      const topicsForGa = data.get("topics");
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
@@ -853,6 +854,7 @@ if (form) {
       form.reset();
       form.querySelectorAll(".is-valid").forEach((el) => el.classList.remove("is-valid"));
       showStatus("success", "お問い合わせありがとうございます。内容を確認のうえ、2営業日以内にご連絡します。");
+      try { if (typeof gtag === "function") gtag("event", "generate_lead", { topics: topicsForGa, sakusen: /社長の作戦会議/.test(topicsForGa) ? "yes" : "no" }); } catch (_) {}
     } catch (err) {
       showStatus("error", "送信に失敗しました。時間をおいて再度お試しください。");
     } finally {

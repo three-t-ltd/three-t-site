@@ -17,13 +17,14 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://three-t-ltd.com/sakusen-kaigi.html">
 <meta property="og:site_name" content="three.T">
-<meta property="og:image" content="https://three-t-ltd.com/assets/sakusen-poster.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
+<meta property="og:image" content="https://three-t-ltd.com/assets/sakusen-ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="社長の作戦会議　漠然とした「ヤバい」を、60分で明確な課題に。初回無料・60分・オンライン対応">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="社長の作戦会議｜漠然とした「ヤバい」を、60分で明確な課題に。">
 <meta name="twitter:description" content="漠然とした「ヤバい」を、60分で明確な課題に。課題整理人・上津原研介（three.T合同会社）による「社長の作戦会議」。初回無料・60分・オンライン対応。最後に最初の一歩とロードマップをお渡しします。">
-<meta name="twitter:image" content="https://three-t-ltd.com/assets/sakusen-poster.jpg">
+<meta name="twitter:image" content="https://three-t-ltd.com/assets/sakusen-ogp.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +38,23 @@
       "inLanguage": "ja",
       "isPartOf": { "@id": "https://three-t-ltd.com/#website" },
       "about": { "@id": "https://three-t-ltd.com/#organization" },
-      "breadcrumb": { "@id": "https://three-t-ltd.com/sakusen-kaigi.html#breadcrumb" }
+      "breadcrumb": { "@id": "https://three-t-ltd.com/sakusen-kaigi.html#breadcrumb" },
+      "mainEntity": { "@id": "https://three-t-ltd.com/sakusen-kaigi.html#service" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://three-t-ltd.com/sakusen-kaigi.html#service",
+      "name": "社長の作戦会議",
+      "description": "漠然とした「ヤバい」を、60分で明確な課題に。頭の中をぜんぶ話す、「ヤバい」を分ける、最初の一歩を1つ決める。最後にロードマップを渡します。初回無料・60分・準備いらず・オンライン対応。",
+      "url": "https://three-t-ltd.com/sakusen-kaigi.html",
+      "provider": { "@id": "https://three-t-ltd.com/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY",
+        "description": "初回無料（60分・オンライン対応）",
+        "url": "https://three-t-ltd.com/sakusen-kaigi.html#yoyaku"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -264,6 +281,19 @@ footer p{margin:0}
   if('IntersectionObserver' in window && !reduce){
     [split,gap].forEach(function(el){ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){el.classList.add('in');o.disconnect();}})},{threshold:.6}).observe(el); });
   } else { split.classList.add('in'); gap.classList.add('in'); }
+})();
+</script>
+<script>
+(function(){
+  function ev(n,p){ if(typeof gtag==='function') gtag('event',n,p||{}); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a'); if(!a) return;
+    if(a.classList.contains('btn')){ var all=[].slice.call(document.querySelectorAll('a.btn')); ev('sakusen_apply_click',{position:all.indexOf(a)===0?'top':'bottom'}); }
+    else if(a.closest('.yoyaku')){ ev(/contact/.test(a.getAttribute('href'))?'sakusen_form_link':'sakusen_booking_open'); }
+  });
+  var cal=document.querySelector('.yoyaku .cal'), seen=false, touched=false;
+  if(cal&&'IntersectionObserver' in window){ new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!seen){ seen=true; ev('sakusen_calendar_view'); } },{threshold:0.3}).observe(cal); }
+  window.addEventListener('blur',function(){ setTimeout(function(){ var f=document.activeElement; if(!touched&&f&&f.tagName==='IFRAME'&&f.closest('.yoyaku')){ touched=true; ev('sakusen_calendar_interact'); } },0); });
 })();
 </script>
 </body>
