@@ -57,6 +57,26 @@
       }
     },
     {
+      "@type": "Organization",
+      "@id": "https://three-t-ltd.com/#organization",
+      "name": "three.T合同会社",
+      "url": "https://three-t-ltd.com/",
+      "email": "info@three-t-ltd.com"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://three-t-ltd.com/#founder",
+      "name": "上津原 研介",
+      "jobTitle": "課題整理人",
+      "worksFor": { "@id": "https://three-t-ltd.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://three-t-ltd.com/sakusen-kaigi.html#faq",
+      "isPartOf": { "@id": "https://three-t-ltd.com/sakusen-kaigi.html#webpage" },
+      "mainEntity": [{"@type": "Question", "name": "社長の作戦会議とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "社長の頭の中にある漠然とした「ヤバい」を、60分で明確な課題にする場です。three.T合同会社の課題整理人・上津原研介が話を聞いて、「ヤバい」を分けて、最初の一歩を1つ決めます。最後に、ロードマップをお渡しします。"}}, {"@type": "Question", "name": "料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "初回は無料です。時間は60分です。"}}, {"@type": "Question", "name": "何か準備は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いりません。頭の中にあることを、そのまま話してください。"}}, {"@type": "Question", "name": "どんなことを相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "「数字が見えない」「任せられない」「人が採れない」「次の柱がない」など、何でも話してください。どこから手をつけていいか分からない、という段階で大丈夫です。"}}, {"@type": "Question", "name": "オンラインでもできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、オンラインに対応しています。このページのカレンダーから、空いている日時を選んで予約できます。"}}, {"@type": "Question", "name": "No.3代行とは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "社長の作戦会議は、課題を整理して最初の一歩を決める、60分の入口です。No.3代行は、その先の実行から仕組み化まで、社内に入って一緒に進める継続の支援です。"}}]
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": "https://three-t-ltd.com/sakusen-kaigi.html#breadcrumb",
       "itemListElement": [
@@ -160,6 +180,12 @@ footer p{margin:0}
 .cal{width:100%;border:4px solid var(--ink);border-radius:10px;box-shadow:7px 8px 0 var(--ink);background:#fff;overflow:hidden}
 .cal iframe{display:block;width:100%;height:700px;border:0}
 @media (max-width:700px){ .cal iframe{height:1080px} }
+.svc{display:table;margin:0 auto 20px;background:var(--yellow);font-size:clamp(24px,5.4vw,38px);padding:8px 22px;transform:rotate(-2deg);box-shadow:3px 4px 0 rgba(0,0,0,.14)}
+.qa{width:100%;max-width:640px;text-align:left}
+.qa details{border-bottom:2px solid var(--ink)}
+.qa summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 2px}
+.qa summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.qa p{padding:0 2px 18px}
 .face{display:block;width:160px;height:160px;margin:4px auto 14px;border-radius:50%;object-fit:cover;object-position:45% 35%;border:4px solid var(--ink);box-shadow:5px 6px 0 var(--ink)}
 </style>
 
@@ -183,7 +209,7 @@ footer p{margin:0}
 </section>
 
 <section class="center" style="padding-block:40px 48px">
-  <h1>漠然とした<wbr><span class="nw">「ヤバい」を、</span><wbr><span class="ul">60分で<wbr>明確な課題に。</span></h1>
+  <h1><span class="svc">社長の作戦会議</span>漠然とした<wbr><span class="nw">「ヤバい」を、</span><wbr><span class="ul">60分で<wbr>明確な課題に。</span></h1>
   <a class="btn" href="#yoyaku">作戦会議を申し込む →</a>
   <span class="note">初回無料 ・ 60分 ・ 準備いらず</span>
 </section>
@@ -254,6 +280,18 @@ footer p{margin:0}
   <p class="note">合う時間がないときは、<a href="/contact.html?topic=sakusen">お問い合わせフォームへ</a></p>
 </section>
 
+<section class="center faq" id="faq">
+  <h2>よくある質問</h2>
+  <div class="qa">
+    <details><summary>社長の作戦会議とは何ですか？</summary><p>社長の頭の中にある漠然とした「ヤバい」を、60分で明確な課題にする場です。three.T合同会社の課題整理人・上津原研介が話を聞いて、「ヤバい」を分けて、最初の一歩を1つ決めます。最後に、ロードマップをお渡しします。</p></details>
+    <details><summary>料金はかかりますか？</summary><p>初回は無料です。時間は60分です。</p></details>
+    <details><summary>何か準備は必要ですか？</summary><p>いりません。頭の中にあることを、そのまま話してください。</p></details>
+    <details><summary>どんなことを相談できますか？</summary><p>「数字が見えない」「任せられない」「人が採れない」「次の柱がない」など、何でも話してください。どこから手をつけていいか分からない、という段階で大丈夫です。</p></details>
+    <details><summary>オンラインでもできますか？</summary><p>はい、オンラインに対応しています。このページのカレンダーから、空いている日時を選んで予約できます。</p></details>
+    <details><summary>No.3代行とは何が違いますか？</summary><p>社長の作戦会議は、課題を整理して最初の一歩を決める、60分の入口です。No.3代行は、その先の実行から仕組み化まで、社内に入って一緒に進める継続の支援です。</p></details>
+  </div>
+</section>
+
 </main>
 <footer class="wrap"><nav class="flinks" aria-label="サイト内リンク"><a href="/">ホーム</a><a href="/no3.html">No.3代行とは</a><a href="/services.html">サービス</a><a href="/column/">コラム</a><a href="/company.html">会社概要</a><a href="/contact.html">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav><p>three.T合同会社　info@three-t-ltd.com</p></footer>
 
@@ -266,7 +304,7 @@ footer p{margin:0}
   function label(){ s.textContent=v.muted?'音を出す':'音を消す'; hint.hidden=!v.muted; }
   function unlock(e){
     document.removeEventListener('pointerdown',unlock,true); document.removeEventListener('keydown',unlock,true);
-    if(e&&e.target&&e.target.closest&&e.target.closest('.reel-ui,.btn,.yoyaku'))return;
+    if(e&&e.target&&e.target.closest&&e.target.closest('.reel-ui,.btn,.yoyaku,.faq'))return;
     if(v.muted){ v.muted=false; v.currentTime=0; go(); label(); }
   }
   /* 既定は音あり。ブラウザが音つきの自動再生を止めたら、無音で流し、最初のタップで音を出す */
