@@ -926,7 +926,13 @@ if (mindCanvas) {
     // 経歴
     N("maker", "機械メーカー12年", "l", "bg", "#results"),
     N("travel", "旅行会社8年", "l", "bg", "#results"),
-    N("indep", "独立6年", "l", "bg", "#results")
+    N("indep", "独立6年", "l", "bg", "#results"),
+    // 2027-01 月次更新
+    N("sakusen", "社長の作戦会議", "l", "svc", "/sakusen-kaigi.html"),
+    N("kiku", "聞く力", "l", "no3", null),
+    N("koyo", "雇用と比べる", "l", "no3", null),
+    N("aiteam", "AIチームで働く", "l", "ai", null),
+    N("shou", "人生の章", "l", "mind", null)
   ];
   const LINKS = [];
   NODES.forEach((n) => {
@@ -936,7 +942,8 @@ if (mindCanvas) {
   // クロスリンク（頭の中はつながっている）
   [["book2", "no3", 150], ["ai", "svc", 170], ["ceo", "bg", 160], ["mind", "no3", 160], ["tri", "dot3", 130], ["sem", "svc", 170],
    ["chiisa", "shikumi", 150], ["tsunagu", "tri", 130], ["sukima", "juyo", 130],
-   ["erabu", "izon", 150], ["utagau", "tsukawanai", 150], ["hitori", "sukima", 130], ["wake", "ttt", 130]]
+   ["erabu", "izon", 150], ["utagau", "tsukawanai", 150], ["hitori", "sukima", 130], ["wake", "ttt", 130],
+   ["sakusen", "seiri", 130], ["kiku", "sakusen", 130], ["koyo", "izon", 150], ["aiteam", "shikumi", 150], ["shou", "erabu", 150]]
     .forEach((l) => LINKS.push(l));
 
   const nodeById = {};
